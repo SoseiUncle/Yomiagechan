@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Futabamatome",
+  "version": "1.3.9",
+  "description": "ふたば本文抽出＋VOICEVOX読み上げ（右下パネルオーバーレイ対応）",
+
+  "action": {},                               
+  "permissions": ["storage", "activeTab", "offscreen"],
+  "host_permissions": ["http://localhost:50021/*"],
+
+  "background": { "service_worker": "sw.js" },
+
+  "content_scripts": [
+    {
+    "matches": ["*://*.2chan.net/*/res/*.htm*"],
+    "js": ["content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "offscreen.html",
+        "offscreen.js",
+        "panel.html",
+        "popup.js"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

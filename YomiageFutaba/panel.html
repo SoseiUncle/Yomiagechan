@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>にじうらよみあげちゃん</title>
+  <style>
+    body {
+      background: #fff;
+      margin: 0;
+      padding: 8px;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 16px);
+    }
+    .row { margin: 8px 0; }
+    h2 { margin-top: 16px; margin-bottom: 4px; border-bottom: 1px solid #ddd; }
+    textarea { width: 98%; flex-grow: 1; }
+    .btn { margin-right: 6px; }
+    #logBox {
+      height: 100px;
+      overflow: auto;
+      background: #111;
+      color: #ddd;
+      padding: 6px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      border-radius: 4px;
+    }
+    .small { font-size: 12px; color: #666; }
+    #mainContent {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="mainContent">
+    <textarea id="threadContent" placeholder="Summarizeボタンを押してスレッドの内容を読み込みます"></textarea>
+    <div class="row">
+      <button id="summarizeBtn" class="btn">Summarize</button>
+      <button id="debugBtn" class="btn">Debug Check</button>
+      <button id="topSodaneBtn" class="btn">そうだね上位のみ抽出</button>
+    </div>
+
+    <h2>VOICEVOX</h2>
+    <div class="row">
+      <label for="speakerName">話者:</label>
+      <input type="text" id="speakerName" value="ずんだもん" size="10">
+      <label for="speakerStyle">スタイル:</label>
+      <input type="text" id="speakerStyle" value="ノーマル" size="10">
+    </div>
+    <div class="row">
+      <label for="volumeSlider">音量:</label>
+      <input id="volumeSlider" type="range" min="0" max="100" value="100" step="1">
+      <span id="volumeValue">100%</span>
+    </div>
+    <div class="row">
+      <button id="ttsPlayBtn" class="btn">読み上げ開始</button>
+      <button id="ttsStopBtn" class="btn">読み上げ停止</button>
+    </div>
+
+    <h2>次に読み上げる内容</h2>
+    <div id="readingStatus" style="height: 2.5em; overflow: auto; background: #eee; padding: 4px; border-radius: 4px; margin: 8px 0; min-height: 1.2em;"></div>
+
+    <h2>Logs</h2>
+    <div class="row">
+        <button id="logRefreshBtn" class="btn">再読込</button>
+        <button id="logClearBtn" class="btn">クリア</button>
+        <button id="logSaveBtn" class="btn">保存</button>
+        <label class="small"><input type="checkbox" id="logAutoScroll" checked> 自動スクロール</label>
+    </div>
+    <div id="logBox"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
